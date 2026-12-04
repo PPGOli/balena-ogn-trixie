@@ -13,7 +13,7 @@ WORKDIR /app/rtlsdr-ogn
 # Follow the same Glidernet "latest" binary feeds as the original balena-ogn.
 # Download the gravity model outside the receiver directory because extraction
 # may recreate that directory.
-RUN set -eux; arch="${TARGETARCH:-$(dpkg --print-architecture)}"; case "$arch" in arm64) feed=arm64/rtlsdr-ogn-bin-arm64-latest.tgz;; amd64) feed=x64/rtlsdr-ogn-bin-x64-latest.tgz;; *) echo "Unsupported architecture: $arch" >&2; exit 1;; esac; wget -q -O /tmp/WW15MGH.DAC https://download.glidernet.org/common/WW15MGH.DAC; wget -q -O /tmp/ogn.tgz "https://download.glidernet.org/$feed"; tar -xzf /tmp/ogn.tgz -C /app; mkdir -p /app/rtlsdr-ogn; cp /tmp/WW15MGH.DAC /app/rtlsdr-ogn/WW15MGH.DAC; rm /tmp/ogn.tgz /tmp/WW15MGH.DAC
+RUN set -eux; arch="${TARGETARCH:-$(dpkg --print-architecture)}"; case "$arch" in arm64) feed=arm64/rtlsdr-ogn-bin-arm64-latest.tgz;; amd64) feed=x64/rtlsdr-ogn-bin-x64-latest.tgz;; *) echo "Unsupported architecture: $arch" >&2; exit 1;; esac; wget -q -O /tmp/WW15MGH.DAC http://download.glidernet.org/common/WW15MGH.DAC; wget -q -O /tmp/ogn.tgz "http://download.glidernet.org/$feed"; tar -xzf /tmp/ogn.tgz -C /app; mkdir -p /app/rtlsdr-ogn; cp /tmp/WW15MGH.DAC /app/rtlsdr-ogn/WW15MGH.DAC; rm /tmp/ogn.tgz /tmp/WW15MGH.DAC
 COPY env2conf.py /app/env2conf.py
 COPY startup.sh /app/startup.sh
 COPY add-serial-868.sh /app/add-serial-868.sh
