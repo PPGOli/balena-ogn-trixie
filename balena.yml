@@ -1,5 +1,6 @@
 name: "balena-ogn-trixie"
 type: "sw.application"
+version: 0.3.3
 joinable: false
 description: "Debian 13 ARM64 OGN receiver container for Balena."
 post-provisioning: >-
