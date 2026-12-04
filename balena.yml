@@ -4,10 +4,9 @@ joinable: false
 description: "Debian 13 ARM64 OGN receiver container for Balena."
 post-provisioning: >-
   Configure station coordinates, altitude, station name and SDR serial/frequency
-  correction in Balena environment variables. Review README.md before deployment.
+  correction as application/device environment variables in BalenaCloud.
+  Review README.md before deployment.
 data:
-  applicationConfigVariables:
-    - RESIN_HOST_CONFIG_gpu_mem: 16
   defaultDeviceType: "raspberrypi4-64"
   supportedDeviceTypes:
     - "raspberrypi3-64"
