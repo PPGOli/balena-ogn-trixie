@@ -5,11 +5,11 @@ Balena deployment project for an OGN ground receiver using Debian 13 (Trixie) AR
 ## Build design
 
 - Debian 13 Trixie slim image; ARM64 is the intended Balena target (Dockerfile also selects upstream x64 bundle for amd64 local builds)
-- Runtime based on [VirusPilot/docker-ogn](https://github.com/VirusPilot/docker-ogn) and [ogn-pi34](https://github.com/VirusPilot/ogn-pi34), currently referencing the upstream 0.3.3 binary bundle
+- Runtime based on [VirusPilot/docker-ogn](https://github.com/VirusPilot/docker-ogn) and [ogn-pi34](https://github.com/VirusPilot/ogn-pi34), using the upstream 0.3.3 ARM64/x64 bundle and pinning `ogn-pi34` source revision `5759a4c906cc640fca04607bf855113c5a115e6f` for both archive and geoid grid
 - RTL-SDR USB bus access and Balena Compose deployment metadata
 - Station/SDR settings supplied via container environment variables
 
-The receiver executable is upstream binary software downloaded during image build, not committed to this repository. Check upstream licensing, integrity and release availability before redistributing. The bundle URL currently follows upstream's mutable `master` branch; pinning an upstream release/commit and verifying checksums is a production-hardening follow-up.
+The receiver executable is upstream binary software downloaded during image build, not committed to this repository. Check upstream licensing, integrity and release availability before redistributing. The upstream archive is pinned by source commit, but it is not cryptographically checksum-verified yet. The upstream commit is unsigned; this pin provides repeatable source selection, not a publisher authenticity guarantee.
 
 ## Hardware
 
@@ -58,4 +58,13 @@ Check upstream documentation and actual listeners after the first image/device t
 
 ## Status
 
-Scaffold and review corrections committed. Image build, ARM64 compatibility, startup lifecycle, port mapping and live RTL-SDR reception remain untested on target hardware.
+An ARM64 GitHub Actions build workflow has been added (`.github/workflows/build-arm64.yml`) and will run on pushes, pull requests and manual dispatch. This environment has no Docker/Podman/Balena Engine, so I could not execute a local build here. CI build completion, runtime startup, port mapping and live RTL-SDR reception still require confirmation.
+
+
+## Build validation
+
+- CI builds the image for `linux/arm64` only; it does not publish an image or deploy to Balena.
+- Local x64 build: `docker build --platform linux/amd64 -t balena-ogn-trixie:local ./receiver`
+- ARM64 build with Buildx: `docker buildx build --platform linux/arm64 -t balena-ogn-trixie:arm64 ./receiver`
+- Check the Actions run for package installation and archive extraction success before attempting a Balena push.
+- Runtime acceptance still needs an ARM64 Pi test: confirm `rtlsdr-ogn` starts, the SDR serial is detected, both status pages answer, TCP 50000/50001 are reachable, and packets are actually being received/forwarded.
