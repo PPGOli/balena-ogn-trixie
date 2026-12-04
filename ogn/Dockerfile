@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 COPY --from=rtl-builder /build/*.deb /tmp/debs/
 RUN dpkg -i /tmp/debs/*.deb || (apt-get update && apt-get install -y -f) && rm -rf /tmp/debs /var/lib/apt/lists/*
 WORKDIR /app
+LABEL org.opencontainers.image.version="0.3.3" org.opencontainers.image.title="OGN receiver" org.opencontainers.image.vendor="VirusPilot"
+ENV OGN_VERSION="0.3.3" OGN_VENDOR="VirusPilot"
 # Fetch the versioned ARM64/x64 OGN bundle and geoid grid from the same
 # immutable VirusPilot/ogn-pi34 commit (rather than Glidernet's moving latest feed).
 RUN set -eux; case "${TARGETARCH:-$(dpkg --print-architecture)}" in arm64) bundle=rtlsdr-ogn-bin-arm64-0.3.3.tgz;; amd64) bundle=rtlsdr-ogn-bin-x64-0.3.3.tgz;; *) echo "Unsupported architecture: $TARGETARCH" >&2; exit 1;; esac; base="https://raw.githubusercontent.com/VirusPilot/ogn-pi34/$OGN_UPSTREAM_REV"; wget -q -O /tmp/ogn.tgz "$base/$bundle"; wget -q -O /app/WW15MGH.DAC "$base/WW15MGH.DAC"; tar -xzf /tmp/ogn.tgz -C /app; dir="$(find /app -maxdepth 1 -type d -name 'rtlsdr-ogn*' -print -quit)"; test -n "$dir"; ln -s "$dir" /app/rtlsdr-ogn; cp /app/WW15MGH.DAC "$dir/WW15MGH.DAC"; rm /tmp/ogn.tgz /app/WW15MGH.DAC
