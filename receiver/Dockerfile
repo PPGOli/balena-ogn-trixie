@@ -1,28 +1,35 @@
-FROM --platform=linux/arm64 debian:trixie-slim
+FROM debian:trixie-slim
+ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /app
 
+# libpng was renamed to libpng16-16t64 in Debian 13 (Trixie).
 RUN apt-get update && apt-get install --no-install-recommends -y \
-    ca-certificates chrony gettext-base libpng16-16 libjpeg62-turbo \
-    librtlsdr0 librtlsdr-dev rtl-sdr socat procserv wget unzip moreutils telnet \
+    ca-certificates chrony gettext-base libpng16-16t64 libjpeg62-turbo \
+    librtlsdr0 librtlsdr-dev rtl-sdr socat procserv wget unzip moreutils telnet tar \
     && rm -rf /var/lib/apt/lists/*
 
 ARG OGN_VERSION=0.3.3
 RUN set -eux; \
-    test "$(dpkg --print-architecture)" = "arm64"; \
-    wget -O /tmp/rtlsdr-ogn.tgz \
-      "https://github.com/VirusPilot/ogn-pi34/raw/master/rtlsdr-ogn-bin-arm64-${OGN_VERSION}.tgz"; \
+    arch="${TARGETARCH:-$(dpkg --print-architecture)}"; \
+    case "$arch" in \
+      arm64) bundle="arm64" ;; \
+      amd64) bundle="x64" ;; \
+      *) echo "Unsupported build architecture: $arch" >&2; exit 1 ;; \
+    esac; \
+    wget -q -O /tmp/rtlsdr-ogn.tgz \
+      "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/master/rtlsdr-ogn-bin-${bundle}-${OGN_VERSION}.tgz"; \
     tar -xzf /tmp/rtlsdr-ogn.tgz -C /app; \
     rm /tmp/rtlsdr-ogn.tgz
 
 COPY ogn-template.conf /app/ogn-template.conf
 COPY startup.sh /app/startup.sh
 RUN chmod 0755 /app/startup.sh && cd /app/rtlsdr-ogn && \
-    wget -O WW15MGH.DAC "https://github.com/VirusPilot/ogn-pi34/raw/master/WW15MGH.DAC" && \
+    wget -q -O WW15MGH.DAC "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/master/WW15MGH.DAC" && \
     cp rtlsdr-ogn /etc/init.d/rtlsdr-ogn && \
     cp rtlsdr-ogn.conf /etc/rtlsdr-ogn.conf && \
     sed -i 's|/home/pi/rtlsdr-ogn|/app/rtlsdr-ogn|g' /etc/rtlsdr-ogn.conf && \
     sed -i 's| pi | root |g' /etc/rtlsdr-ogn.conf
 
-EXPOSE 8080 8081 50000 50001
+EXPOSE 8082 8083 50000 50001
 CMD ["/app/startup.sh"]
