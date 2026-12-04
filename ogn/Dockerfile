@@ -8,7 +8,7 @@ ARG TARGETARCH
 ARG OGN_VERSION=0.3.3
 ARG OGN_SOURCE_REV=5759a4c906cc640fca04607bf855113c5a115e6f
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procserv tini python3 python3-libconf libusb-1.0-0 libfftw3-bin libpng16-16t64 libconfig9 wget tar rtl-sdr && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procserv tini python3 python3-libconf libusb-1.0-0 libfftw3-bin libpng16-16t64 libconfig11 wget tar && rm -rf /var/lib/apt/lists/*
 COPY --from=rtl-builder /build/*.deb /tmp/debs/
 RUN dpkg -i /tmp/debs/*.deb || (apt-get update && apt-get install -y -f) && rm -rf /tmp/debs /var/lib/apt/lists/*
 WORKDIR /app/rtlsdr-ogn
