@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     privileged: true
     devices:
-      - "/dev/bus/usb"
+      - "/dev/bus/usb:/dev/bus/usb"
     environment:
       - APRS_Call
       - Position_Latitude
