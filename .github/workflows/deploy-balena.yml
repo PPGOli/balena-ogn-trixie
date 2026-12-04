@@ -1,0 +1,28 @@
+name: Deploy to Balena fleet
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Confirm this will create a Balena release and deploy it to the fleet"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: inputs.confirm_deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build and deploy release to Balena
+        uses: balena-io/deploy-to-balena-action@v2.3.1
+        with:
+          balena_token: ${{ secrets.BALENA_API_KEY }}
+          fleet: ${{ secrets.BALENA_FLEET }}
+          note: "GitHub Actions deployment from ${{ github.sha }}"
