@@ -1,0 +1,17 @@
+version: "2.4"
+services:
+  ogn:
+    build:
+      context: ./receiver
+    image: gh_diveinstructor/balena-ogn-trixie:local
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - "/dev/bus/usb:/dev/bus/usb"
+    env_file:
+      - ./config.vars
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "50000:50000"
+      - "50001:50001"
