@@ -1,0 +1,6 @@
+config.vars
+.env
+*.tgz
+*.tar.gz
+*.log
+.DS_Store

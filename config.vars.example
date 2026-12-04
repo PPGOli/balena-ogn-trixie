@@ -1,0 +1,19 @@
+# Copy to config.vars; do not commit personal station data.
+STATION_LAT=
+STATION_LON=
+STATION_ALT_MSL_M=
+STATION_NAME=
+# Original-style names also supported:
+# APRS_Call=
+# Position_Latitude=
+# Position_Longitude=
+# Position_Altitude=
+RF_FreqPlan=1
+RF_DeviceSerial=
+RF_FreqCorr=0
+RF_BiasTee=0
+RF_GSM_CenterFreq=0
+RF_OGN_Gain=49.6
+Demodulator_MergeServer=flarm-collector.opensky-network.org:20002
+APRS_ToAserver=ogn3.glidernet.org:50014
+HTTP_Port=8080

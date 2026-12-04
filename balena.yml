@@ -1,0 +1,14 @@
+name: "balena-ogn-trixie"
+type: "sw.application"
+joinable: false
+description: "Debian 13 ARM64 OGN receiver container for Balena."
+post-provisioning: >-
+  Configure station coordinates, altitude, station name and SDR serial/frequency
+  correction as application/device environment variables in BalenaCloud.
+  Review README.md before deployment.
+data:
+  defaultDeviceType: "raspberrypi4-64"
+  supportedDeviceTypes:
+    - "raspberrypi3-64"
+    - "raspberrypi4-64"
+    - "raspberrypi5"

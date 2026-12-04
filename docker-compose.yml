@@ -1,0 +1,49 @@
+version: "2.4"
+services:
+  ogn:
+    build: ./ogn
+    image: gh_diveinstructor/balena-ogn-trixie:local
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - "/dev/bus/usb:/dev/bus/usb"
+    environment:
+      - APRS_Call
+      - Position_Latitude
+      - Position_Longitude
+      - Position_Altitude
+      - RF_FreqPlan
+      - RF_DeviceSerial
+      - RF_FreqCorr
+      - RF_BiasTee
+      - RF_GSM_CenterFreq
+      - RF_OGN_Gain
+      - Demodulator_MergeServer
+      - APRS_ToAserver
+      - Beacon_Comment
+      - HTTP_Port
+      - STATION_LAT
+      - STATION_LON
+      - STATION_ALT_MSL_M
+      - STATION_NAME
+      - SDR_868_SERIAL
+      - SDR_868_PPM
+      - SDR_868_BIAS_T_ENABLE
+      - FREQ_PLAN
+      - GSM_CENTER_FREQ
+      - MERGE_SERVER
+      - TOA_SERVER
+    ports: ["8082:8082","8083:8083","50000:50000","50001:50001"]
+  wifi-connect:
+    build: ./wifi-connect
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      DBUS_SYSTEM_BUS_ADDRESS: "unix:path=/host/run/dbus/system_bus_socket"
+      PORTAL_LISTENING_PORT: "8181"
+      PORTAL_SSID: "balenaWiFi"
+      PORTAL_PASSPHRASE: "balenaWiFi"
+      ACTIVITY_TIMEOUT: "120"
+    cap_add: [NET_ADMIN]
+    labels:
+      io.balena.features.dbus: "1"
