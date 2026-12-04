@@ -7,7 +7,6 @@ services:
     privileged: true
     volumes:
       - "/dev/bus/usb:/dev/bus/usb"
-    env_file: [config.vars]
     environment:
       - APRS_Call
       - Position_Latitude
