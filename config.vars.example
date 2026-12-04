@@ -1,20 +1,19 @@
-# Copy to config.vars for local compose use; do not commit populated config.vars.
+# Copy to config.vars; do not commit personal station data.
 STATION_LAT=
 STATION_LON=
 STATION_ALT_MSL_M=
 STATION_NAME=
-STATION_COMMENT_ANTENNA=
-STATION_COMMENT_FILTER=
-STATION_COMMENT_AMPLIFIER=
-STATION_COMMENT_DONGLE=
-STATION_COMMENT_CLUB=
-STATION_COMMENT_EMAIL=
-STATION_COMMENT_WEBSITE=
-STATION_COMMENT_NOTE=
-FREQ_PLAN=0
-GSM_CENTER_FREQ=0
-SDR_868_SERIAL=868
-SDR_868_PPM=0
-SDR_868_BIAS_T_ENABLE=0
-TOA_SERVER=ogn3.glidernet.org:50014
-MERGE_SERVER=flarm-collector.opensky-network.org:20002
+# Original-style names also supported:
+# APRS_Call=
+# Position_Latitude=
+# Position_Longitude=
+# Position_Altitude=
+RF_FreqPlan=1
+RF_DeviceSerial=
+RF_FreqCorr=0
+RF_BiasTee=0
+RF_GSM_CenterFreq=0
+RF_OGN_Gain=49.6
+Demodulator_MergeServer=flarm-collector.opensky-network.org:20002
+APRS_ToAserver=ogn3.glidernet.org:50014
+HTTP_Port=8080
