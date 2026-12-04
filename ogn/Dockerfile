@@ -12,7 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 COPY --from=rtl-builder /build/*.deb /tmp/debs/
 RUN dpkg -i /tmp/debs/*.deb || (apt-get update && apt-get install -y -f) && rm -rf /tmp/debs /var/lib/apt/lists/*
 WORKDIR /app/rtlsdr-ogn
-RUN set -eux; arch="${TARGETARCH:-$(dpkg --print-architecture)}"; case "$arch" in arm64) bundle=arm64;; amd64) bundle=x64;; *) echo "Unsupported arch $arch" >&2; exit 1;; esac; wget -q -O /tmp/ogn.tgz "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/${OGN_SOURCE_REV}/rtlsdr-ogn-bin-${bundle}-${OGN_VERSION}.tgz"; tar -xzf /tmp/ogn.tgz -C /app; rm /tmp/ogn.tgz; wget -q -O WW15MGH.DAC "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/${OGN_SOURCE_REV}/WW15MGH.DAC"
+# The upstream archive recreates /app/rtlsdr-ogn during extraction, so fetch
+# the gravity model outside that directory and install it after unpacking.
+RUN set -eux; arch="${TARGETARCH:-$(dpkg --print-architecture)}"; case "$arch" in arm64) bundle=arm64;; amd64) bundle=x64;; *) echo "Unsupported arch $arch" >&2; exit 1;; esac; wget -q -O /tmp/WW15MGH.DAC "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/${OGN_SOURCE_REV}/WW15MGH.DAC"; wget -q -O /tmp/ogn.tgz "https://raw.githubusercontent.com/VirusPilot/ogn-pi34/${OGN_SOURCE_REV}/rtlsdr-ogn-bin-${bundle}-${OGN_VERSION}.tgz"; tar -xzf /tmp/ogn.tgz -C /app; mkdir -p /app/rtlsdr-ogn; cp /tmp/WW15MGH.DAC /app/rtlsdr-ogn/WW15MGH.DAC; rm /tmp/ogn.tgz /tmp/WW15MGH.DAC
 COPY env2conf.py /app/env2conf.py
 COPY startup.sh /app/startup.sh
 COPY add-serial-868.sh /app/add-serial-868.sh
