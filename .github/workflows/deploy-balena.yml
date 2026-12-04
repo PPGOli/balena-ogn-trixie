@@ -1,10 +1,6 @@
 name: Deploy to Balena fleet
 
 on:
-  workflow_run:
-    workflows: ["Build ARM64 images (no publish or deploy)"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       confirm_deploy:
@@ -18,19 +14,15 @@ permissions:
 
 jobs:
   deploy:
-    if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
-      (github.event_name == 'workflow_dispatch' && inputs.confirm_deploy)
+    if: inputs.confirm_deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the exact tested commit
+      - name: Check out selected commit
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
       - name: Build and deploy release to Balena
         uses: balena-io/deploy-to-balena-action@v2.3.1
         with:
           balena_token: ${{ secrets.BALENA_API_KEY }}
           fleet: ${{ secrets.BALENA_FLEET }}
-          note: "GitHub Actions deployment from ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
+          note: "Manual Balena deployment from ${{ github.sha }}"
