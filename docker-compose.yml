@@ -5,8 +5,8 @@ services:
     image: gh_diveinstructor/balena-ogn-trixie:local
     restart: unless-stopped
     privileged: true
-    volumes:
-      - "/dev/bus/usb:/dev/bus/usb"
+    devices:
+      - "/dev/bus/usb"
     environment:
       - APRS_Call
       - Position_Latitude
