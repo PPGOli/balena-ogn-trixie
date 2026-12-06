@@ -22,7 +22,7 @@ Optional original OGN variables include RF_FreqPlan, RF_DeviceSerial, RF_FreqCor
 8082/8083 status interfaces (verify assignment for the selected binary bundle); 50000/50001 procServ consoles. WiFi portal uses host networking and defaults to SSID balenaWiFi/password balenaWiFi; change these before use. WiFi Connect requires balenaOS DBus integration and NET_ADMIN.
 
 ## Validation
-Actions builds both ARM64 images on push, PR and manual dispatch; no push/publish/deploy. Local builds: docker build --platform linux/arm64 -t ogn-trixie ./ogn and docker build --platform linux/arm64 -t wifi-connect-trixie ./wifi-connect. Hardware acceptance remains required: USB enumeration, receiver logs, status endpoints, procServ ports, portal and actual packet forwarding. No local Docker/hardware build was run in this editing session.
+Actions builds both ARM64 images on pushes and pull requests. A `v*` release tag publishes `linux/arm64` images to GHCR: `ghcr.io/ppgoli/balena-ogn-trixie-ogn` and `ghcr.io/ppgoli/balena-ogn-trixie-wifi-connect`, each tagged with the release version and `latest`. Main-branch pushes also run the existing Balena deployment step; release-tag publishing does not deploy. Local builds: docker build --platform linux/arm64 -t ogn-trixie ./ogn and docker build --platform linux/arm64 -t wifi-connect-trixie ./wifi-connect. Hardware acceptance remains required: USB enumeration, receiver logs, status endpoints, procServ ports, portal and actual packet forwarding. No local Docker/hardware build was run in this editing session.
 
 ## Deployment
 No fleet deployment is automated. Explicitly review image build and runtime tests before manually pushing to a Balena fleet.
